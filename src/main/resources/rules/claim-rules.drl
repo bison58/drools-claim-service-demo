@@ -1,0 +1,32 @@
+package rules
+
+import com.example.model.Claim;
+
+rule "Flag High Value Claim"
+when
+    $c : Claim(amount > 10000)
+then
+    $c.setFlagged(true);
+end
+
+rule "Senior Discount"
+when
+    $c : Claim(customerAge > 60)
+then
+    $c.setDiscount(0.10);
+end
+
+rule "Auto Approve Small Claim"
+when
+    $c : Claim(amount < 2000)
+then
+    $c.setApproved(true);
+end
+
+rule "Reject Large Fraud Claim"
+when
+    $c : Claim(type == "FRAUD", amount > 20000)
+then
+    $c.setApproved(false);
+    $c.setFlagged(true);
+end
